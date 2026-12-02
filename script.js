@@ -6,6 +6,22 @@ menuToggle?.addEventListener("click", () => {
   menuToggle.setAttribute("aria-expanded", String(open));
 });
 
+const partnersDropdown = document.getElementById("partnersDropdown");
+const partnersToggle = document.getElementById("partnersToggle");
+
+partnersToggle?.addEventListener("click", (event) => {
+  event.stopPropagation();
+  const open = partnersDropdown.classList.toggle("open");
+  partnersToggle.setAttribute("aria-expanded", String(open));
+});
+
+document.addEventListener("click", (event) => {
+  if (partnersDropdown && !partnersDropdown.contains(event.target)) {
+    partnersDropdown.classList.remove("open");
+    partnersToggle?.setAttribute("aria-expanded", "false");
+  }
+});
+
 document.querySelectorAll(".main-nav a").forEach(a => {
   a.addEventListener("click", () => {
     mainNav.classList.remove("open");
