@@ -276,3 +276,74 @@ earlyBirdForm?.addEventListener("submit", (event) => {
   earlyBirdMessage.textContent = "Thank you. Opening the official registration form — please complete and submit it to finish your application.";
   window.location.assign("https://forms.gle/BvA44nVjgEiyUmSMA");
 });
+
+
+/* ---------- CancerZ AI course assistant ---------- */
+(() => {
+  const widget = document.getElementById("czChatWidget");
+  const launcher = document.getElementById("czChatLauncher");
+  const close = document.getElementById("czChatClose");
+  const panel = document.getElementById("czChatPanel");
+  const form = document.getElementById("czChatForm");
+  const input = document.getElementById("czChatInput");
+  const messages = document.getElementById("czChatMessages");
+  const send = document.getElementById("czChatSend");
+  if (!widget || !form || !input || !messages) return;
+
+  const toggle = (open) => {
+    widget.classList.toggle("open", open);
+    launcher?.setAttribute("aria-expanded", String(open));
+    panel?.setAttribute("aria-hidden", String(!open));
+    if (open) setTimeout(() => input.focus(), 80);
+  };
+  launcher?.addEventListener("click", () => toggle(!widget.classList.contains("open")));
+  close?.addEventListener("click", () => toggle(false));
+
+  function addMessage(text, role) {
+    const bubble = document.createElement("div");
+    bubble.className = "cz-chat-message " + role;
+    bubble.textContent = text;
+    messages.appendChild(bubble);
+    messages.scrollTop = messages.scrollHeight;
+    return bubble;
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const message = input.value.trim();
+    if (!message || send.disabled) return;
+    addMessage(message, "user");
+    input.value = "";
+    input.style.height = "42px";
+    send.disabled = true;
+    const typing = addMessage("Thinking…", "assistant typing");
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message })
+      });
+      const data = await response.json().catch(() => ({}));
+      typing.remove();
+      if (!response.ok && !data.reply) throw new Error("Chat service unavailable");
+      addMessage(data.reply || "Please try again or contact us on WhatsApp: https://wa.me/201013949760", "assistant");
+    } catch (error) {
+      typing.remove();
+      addMessage("The assistant is temporarily unavailable. Please contact us on WhatsApp: https://wa.me/201013949760", "assistant");
+    } finally {
+      send.disabled = false;
+      input.focus();
+    }
+  });
+
+  input.addEventListener("input", () => {
+    input.style.height = "auto";
+    input.style.height = Math.min(input.scrollHeight, 100) + "px";
+  });
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      form.requestSubmit();
+    }
+  });
+})();
