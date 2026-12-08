@@ -400,5 +400,29 @@
   </div>
 
   <script src="script.js?v=9"></script>
-</body>
+
+  <section class="cz-chat-widget" id="czChatWidget" aria-label="CancerZ course assistant">
+    <button class="cz-chat-launcher" id="czChatLauncher" type="button" aria-expanded="false" aria-controls="czChatPanel">
+      <span class="cz-chat-launcher-icon" aria-hidden="true">✦</span>
+      <span>Ask CancerZ</span>
+    </button>
+    <div class="cz-chat-panel" id="czChatPanel" aria-hidden="true">
+      <div class="cz-chat-header">
+        <div class="cz-chat-avatar">CZ</div>
+        <div class="cz-chat-heading"><strong>CancerZ Assistant</strong><span><i></i> Here to help with the course</span></div>
+        <button class="cz-chat-close" id="czChatClose" type="button" aria-label="Close chat">×</button>
+      </div>
+      <div class="cz-chat-messages" id="czChatMessages" role="log" aria-live="polite">
+        <div class="cz-chat-message assistant">Hello! I can help with the <strong>Understanding Cancer</strong> course. Ask me in English or Arabic.</div>
+      </div>
+      <form class="cz-chat-form" id="czChatForm">
+        <label class="sr-only" for="czChatInput">Your message</label>
+        <textarea id="czChatInput" rows="1" maxlength="1000" placeholder="Ask about the course..." required></textarea>
+        <button id="czChatSend" type="submit" aria-label="Send message">↑</button>
+      </form>
+      <a class="cz-chat-whatsapp" href="https://wa.me/201013949760" target="_blank" rel="noopener noreferrer">Need a confirmed detail? Contact us on WhatsApp ↗</a>
+    </div>
+  </section>
+
+  </body>
 </html>
