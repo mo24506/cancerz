@@ -1,0 +1,9 @@
+{
+  "name": "cancerz-academy-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CancerZ Academy website with secure Groq-powered course assistant",
+  "engines": {
+    "node": ">=20"
+  }
+}
