@@ -347,3 +347,72 @@ earlyBirdForm?.addEventListener("submit", (event) => {
     }
   });
 })();
+
+
+/* ---------- 2027 CancerZ New Year gift box ---------- */
+(() => {
+  const storageKey = "cancerz_2027_new_year_gift_v1";
+  const box = document.getElementById("giftBox");
+  const openButton = document.getElementById("newYearOpen");
+  const result = document.getElementById("newYearResult");
+  const prizeTitle = document.getElementById("newYearPrize");
+  const claimMessage = document.getElementById("newYearClaimMessage");
+  const copyButton = document.getElementById("copyNewYearPrize");
+  const whatsappLink = document.getElementById("whatsappNewYearPrize");
+  const note = document.getElementById("newYearNote");
+  if (!box || !openButton || !result || !claimMessage) return;
+
+  const prizes = [
+    { title: "10% Discount", message: "I opened the 2027 CancerZ New Year gift box and received a 10% discount." },
+    { title: "20% Discount", message: "I opened the 2027 CancerZ New Year gift box and received a 20% discount." },
+    { title: "Free Mentoring Session", message: "I opened the 2027 CancerZ New Year gift box and received a free mentoring session after completing the course." }
+  ];
+
+  function showPrize(prize) {
+    prizeTitle.textContent = prize.title;
+    const message = "Hello CancerZ! " + prize.message + " I'd like to know how I can apply/redeem this gift. Please confirm the details. Thank you!";
+    claimMessage.value = message;
+    whatsappLink.href = "https://wa.me/201013949760?text=" + encodeURIComponent(message);
+    result.hidden = false;
+    box.classList.add("opened");
+    box.disabled = true;
+    openButton.disabled = true;
+    openButton.textContent = "Gift opened";
+    note.textContent = "Your gift has been saved on this browser. You can copy or send your claim message below.";
+  }
+
+  let savedPrize = null;
+  try { savedPrize = localStorage.getItem(storageKey); } catch (error) {}
+  if (savedPrize) {
+    try {
+      const prize = JSON.parse(savedPrize);
+      if (prizes.some(item => item.title === prize.title)) showPrize(prize);
+    } catch (error) {}
+  }
+
+  function openGift() {
+    if (savedPrize || box.disabled) return;
+    const prize = prizes[Math.floor(Math.random() * prizes.length)];
+    try { localStorage.setItem(storageKey, JSON.stringify(prize)); } catch (error) {}
+    savedPrize = prize;
+    box.classList.add("opening");
+    openButton.disabled = true;
+    box.disabled = true;
+    window.setTimeout(() => showPrize(prize), 450);
+  }
+  box.addEventListener("click", openGift);
+  openButton.addEventListener("click", openGift);
+
+  copyButton?.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(claimMessage.value);
+      copyButton.textContent = "Copied!";
+      window.setTimeout(() => { copyButton.textContent = "Copy message"; }, 1800);
+    } catch (error) {
+      claimMessage.focus();
+      claimMessage.select();
+      try { document.execCommand("copy"); copyButton.textContent = "Copied!"; }
+      catch (copyError) { copyButton.textContent = "Select and copy"; }
+    }
+  });
+})();
